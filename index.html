@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b15"><meta name="description" content="جامعه ماینکرفت؛ اخبار، بازارچه و سرور">
+  <title>Craftoria | دنیای ماینکرفت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="loader" class="loader"><div class="loader-mark">▦</div><div class="loader-title">CRAFTORIA</div><p>در حال ساختن دنیای شما...</p><div class="load-track"><i id="loadbar"></i></div><b id="loadpct">0%</b></div>
+  <header class="topbar"><a class="brand" href="#home"><span class="brand-cube">▦</span><span>CRAFTORIA<small>دنیای ماینکرفت</small></span></a>
+    <button id="hamburger" class="hamburger" aria-label="باز کردن منو">☰</button>
+    <nav id="nav"><a href="#home" class="active">خانه</a><a href="#news">اخبار</a><a href="#market">بازارچه</a><button data-modal="supportModal">پشتیبانی</button><a href="#server">سرور</a><a href="#about">درباره ما</a></nav>
+    <a class="nav-cta" href="#market">ورود به بازارچه <span>↗</span></a>
+  </header>
+  <main>
+    <section id="home" class="hero wrap">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> جامعه بازیکنان ماینکرفت</div>
+        <h1>دنیای خودت را<br><em>بساز.</em></h1><p>اخبار دنیای ماینکرفت، خرید و فروش آیتم‌ها و ارتباط با جامعه‌ای از سازندگان و ماجراجویان.</p>
+        <div class="hero-actions"><a class="btn primary" href="#market">گشت‌وگذار در بازارچه <span>←</span></a><a class="btn ghost" href="#server">اطلاعات سرور</a></div>
+        <div class="hero-stats"><div><b>∞</b><span>ماجراجویی</span></div><div><b>24/7</b><span>کنار جامعه</span></div><div><b>100%</b><span>حال‌وهوای ماینکرفت</span></div></div>
+      </div>
+      <div class="hero-art"><div class="sun"></div><div class="floating-tag">BUILD • EXPLORE • TRADE</div><div class="voxel-scene"><div class="block grass"></div><div class="block stone"></div><div class="block dirt"></div><div class="tree"><i></i><b></b></div><div class="mini-cube"></div></div><div class="art-caption"><span class="dot"></span> جهان بعدی منتظر توست</div></div>
+    </section>
+    <section class="ticker"><span>CRAFT YOUR WORLD</span><b>✳</b><span>EXPLORE THE UNKNOWN</span><b>✳</b><span>TRADE WITH PLAYERS</span><b>✳</b><span>CRAFT YOUR WORLD</span></section>
+    <section id="news" class="section wrap"><div class="section-head"><div><div class="eyebrow">از دنیای بلوکی</div><h2>آخرین <em>اخبار</em></h2></div><div class="section-note">خبرها همراه با منبع معتبر منتشر می‌شوند.</div></div>
+      <div class="toolbar"><input id="newsSearch" placeholder="جستجو در خبرها..." aria-label="جستجوی خبر"><div id="newsCats" class="chips"><button class="chip selected" data-cat="all">همه</button></div></div>
+      <div id="newsGrid" class="card-grid"><div class="empty-state">در حال دریافت خبرها...</div></div>
+    </section>
+    <section id="market" class="section market-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">معامله بین بازیکنان</div><h2>بازارچه <em>بازیکنان</em></h2></div><button id="newProduct" class="btn primary">+ ثبت آگهی</button></div>
+      <div class="toolbar"><input id="productSearch" placeholder="جستجوی محصول..." aria-label="جستجوی محصول"><select id="productCat"><option value="all">همه دسته‌ها</option></select></div>
+      <div id="productGrid" class="card-grid"><div class="empty-state">در حال دریافت آگهی‌ها...</div></div>
+    </div></section>
+    <section id="server" class="section wrap"><div class="server-panel"><div><div class="eyebrow">به ما ملحق شو</div><h2>ماجراجویی <em>چندنفره</em></h2><p>اطلاعات سرور پس از پیکربندی توسط مدیر نمایش داده می‌شود. فعلاً نشانی سرور به‌صورت جای‌نگهدار است.</p><div class="server-meta"><span>JAVA <b>قابل تنظیم</b></span><span>BEDROCK <b>قابل تنظیم</b></span><span>VERSION <b>به‌زودی</b></span></div><div class="ip-row"><code id="serverIp">play.example.net</code><button id="copyIp" class="btn primary">کپی آدرس</button></div></div><div class="server-cube">▦<small>SERVER<br>ONLINE SOON</small></div></div></section>
+    <section id="about" class="section wrap"><div class="section-head"><div><div class="eyebrow">پشت این جهان</div><h2>تیم <em>سازندگان سایت</em></h2></div><p class="section-note">چهار سازنده، یک دنیای مشترک.</p></div><div class="team-grid">
+      <article class="team-card"><div class="avatar">ع</div><h3>عرفان</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">ک</div><h3>کامیار</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">ا</div><h3>امیر عباس</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">آ</div><h3>آرتین</h3><span>سازنده</span></article>
+    </div></section>
+  </main>
+  <footer><div class="brand"><span class="brand-cube">▦</span><span>CRAFTORIA<small>ساخته‌شده برای جامعه ماینکرفت</small></span></div><span>© <span id="year"></span> Craftoria</span></footer>
+  <div id="supportModal" class="modal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">ما اینجاییم تا کمک کنیم</div><h2>Minecraft Support Team</h2><p>برای ارتباط با پشتیبانی سایت می‌توانید از آیدی‌های زیر در پیام‌رسان بله استفاده کنید.</p><div class="support-list">
+    <div><b dir="ltr">@ZrxZoroo</b><button data-copy="@ZrxZoroo">کپی</button></div><div><b dir="ltr">@amirabas_1395</b><button data-copy="@amirabas_1395">کپی</button></div><div><b dir="ltr">@artin1122s</b><button data-copy="@artin1122s">کپی</button></div><div><b dir="ltr">@pythondeveloperss</b><button data-copy="@pythondeveloperss">کپی</button></div>
+  </div></div></div>
+  <div id="authModal" class="modal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">حساب کاربری</div><h2>ورود / ثبت‌نام</h2><form id="authForm"><label>ایمیل<input type="email" id="authEmail" required></label><label>رمز عبور<input type="password" id="authPassword" minlength="8" required></label><button class="btn primary" type="submit">ارسال لینک ورود / ثبت‌نام</button></form><p class="muted">برای انتشار آگهی باید وارد حساب خود شوید.</p></div></div>
+  <div id="productModal" class="modal"><div class="modal-box wide"><button class="close" data-close>×</button><div class="eyebrow">بازارچه بازیکنان</div><h2>ثبت آگهی جدید</h2><form id="productForm"><label>عنوان<input id="pTitle" maxlength="90" required></label><label>توضیحات<textarea id="pDesc" maxlength="1200" required></textarea></label><div class="form-row"><label>قیمت (تومان)<input id="pPrice" type="number" min="0" required></label><label>دسته‌بندی<select id="pCategory"></select></label></div><label>آدرس تصویر (اختیاری)<input id="pImage" type="url" placeholder="https://..."></label><button class="btn primary" type="submit">انتشار آگهی</button></form></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
