@@ -1,50 +1,264 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101b15"><meta name="description" content="جامعه ماینکرفت؛ اخبار، بازارچه و سرور">
-  <title>Craftoria | دنیای ماینکرفت</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Craftoria | دنیای ماینکرفت</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102a49;--blue:#168cff;--cyan:#45d5ff;--text:#edf6ff;--muted:#9bb1ca;--line:rgba(125,185,255,.18);--danger:#ff5d78;--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123e70 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,17,32,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.navwrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-size:1.25rem;font-weight:900}.logo{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#36c7ff,#1264dc);box-shadow:0 8px 25px #168cff55;font-size:24px}.nav{display:flex;align-items:center;gap:7px}.nav a,.nav button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}.nav a:hover,.nav button:hover,.nav a.active{background:#168cff20;color:#fff}.nav .admin-nav{background:linear-gradient(135deg,#147be8,#32bfff);color:white}.hamb{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:9px 13px;font-size:22px}
+.hero{padding:88px 0 65px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#168cff20;filter:blur(65px);left:-90px;top:20px;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #45d5ff55;color:var(--cyan);background:#168cff13;border-radius:99px;padding:6px 14px;font-size:.85rem}.hero h1{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.25;margin:20px 0}.gradient{background:linear-gradient(90deg,#45d5ff,#6ea4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px;font-size:1.05rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:13px;padding:12px 19px;cursor:pointer;font-weight:800;transition:.2s;display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.primary{background:linear-gradient(135deg,#0878ee,#38c8ff);color:white;box-shadow:0 9px 25px #168cff35}.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text)}.hero-art{min-height:290px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#163f68aa,#0b1d34);display:grid;place-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.cube{font-size:clamp(100px,18vw,180px);filter:drop-shadow(0 25px 18px #0008);animation:float 4s ease-in-out infinite}.orb{position:absolute;width:210px;height:210px;border-radius:50%;background:#168cff30;filter:blur(25px)}@keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
+section{padding:55px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:24px}.section-head h2{font-size:1.8rem;margin:0}.section-head p{color:var(--muted);margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,.panel{background:linear-gradient(145deg,#102844,#0b1c31);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.news-image{height:175px;background:linear-gradient(135deg,#15518c,#0d2744);display:grid;place-items:center;font-size:55px;overflow:hidden}.news-image img{width:100%;height:100%;object-fit:cover}.card-body{padding:19px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--cyan);font-size:.82rem}.card h3{margin:8px 0;font-size:1.15rem}.card p{color:var(--muted);margin:0 0 15px}.card-actions{display:flex;gap:9px;flex-wrap:wrap}.small{padding:8px 12px;font-size:.85rem}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.field{background:#06172a;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--text);outline:none;min-width:0}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #45d5ff18}.toolbar .field{flex:1;min-width:190px}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:22px;border:1px solid var(--line);border-radius:18px;background:#ffffff08}.feature .icon{font-size:30px}.feature h3{margin:8px 0}.feature p{margin:0;color:var(--muted)}.serverbox{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:25px;border-radius:20px;background:linear-gradient(120deg,#0e4d86,#102947);border:1px solid #45d5ff45}.server-ip{direction:ltr;font-weight:900;font-size:1.15rem;color:var(--cyan)}.people{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.person{text-align:center;padding:20px 10px}.avatar{width:70px;height:70px;margin:auto;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#168cff,#45d5ff);font-size:32px}.person h3{margin:10px 0 0}.support-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.support-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#ffffff08;border:1px solid var(--line);border-radius:14px}.support-item code{direction:ltr;color:var(--cyan);font-size:1rem}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+.modal{position:fixed;inset:0;z-index:50;background:#020914c9;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}.modal.open{display:flex}.modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:#0c2038;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.modal-head h2{margin:0}.close{border:0;background:#ffffff12;color:white;border-radius:10px;padding:7px 12px;cursor:pointer}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}textarea.field{min-height:115px;resize:vertical}.admin-layout{display:grid;grid-template-columns:190px 1fr;gap:16px}.admin-side{display:flex;flex-direction:column;gap:8px}.admin-side button{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:11px;border-radius:11px;text-align:right;cursor:pointer}.admin-side button.active{background:#168cff30;border-color:#168cff}.admin-main{min-width:0}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.stat{padding:15px;border-radius:14px;background:#ffffff09;border:1px solid var(--line)}.stat b{display:block;font-size:1.5rem;color:var(--cyan)}.admin-list{display:grid;gap:9px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px}.admin-row strong{display:block}.admin-row small{color:var(--muted)}.danger{background:#ff5d7820;color:#ff8da0;border:1px solid #ff5d7840}.notice{color:#ffd98b;background:#ffcc3310;border:1px solid #ffcc3333;padding:12px;border-radius:12px;font-size:.88rem}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;background:#eaf5ff;color:#071426;padding:11px 18px;border-radius:12px;font-weight:800;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:220px}.cards{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.people{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.hamb{display:block}.nav{display:none;position:absolute;top:76px;right:4%;left:4%;padding:12px;background:#091a2e;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a,.nav button{text-align:right}.hero{padding:55px 0 35px}.cards,.features{grid-template-columns:1fr}.support-list{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.admin-layout{grid-template-columns:1fr}.admin-side{display:grid;grid-template-columns:repeat(3,1fr)}.admin-side button{text-align:center;font-size:.85rem}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.stat-grid{grid-template-columns:repeat(3,1fr)}.admin-row{align-items:flex-start;flex-direction:column}.people{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-  <div id="loader" class="loader"><div class="loader-mark">▦</div><div class="loader-title">CRAFTORIA</div><p>در حال ساختن دنیای شما...</p><div class="load-track"><i id="loadbar"></i></div><b id="loadpct">0%</b></div>
-  <header class="topbar"><a class="brand" href="#home"><span class="brand-cube">▦</span><span>CRAFTORIA<small>دنیای ماینکرفت</small></span></a>
-    <button id="hamburger" class="hamburger" aria-label="باز کردن منو">☰</button>
-    <nav id="nav"><a href="#home" class="active">خانه</a><a href="#news">اخبار</a><a href="#market">بازارچه</a><button data-modal="supportModal">پشتیبانی</button><a href="#server">سرور</a><a href="#about">درباره ما</a></nav>
-    <a class="nav-cta" href="#market">ورود به بازارچه <span>↗</span></a>
-  </header>
-  <main>
-    <section id="home" class="hero wrap">
-      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> جامعه بازیکنان ماینکرفت</div>
-        <h1>دنیای خودت را<br><em>بساز.</em></h1><p>اخبار دنیای ماینکرفت، خرید و فروش آیتم‌ها و ارتباط با جامعه‌ای از سازندگان و ماجراجویان.</p>
-        <div class="hero-actions"><a class="btn primary" href="#market">گشت‌وگذار در بازارچه <span>←</span></a><a class="btn ghost" href="#server">اطلاعات سرور</a></div>
-        <div class="hero-stats"><div><b>∞</b><span>ماجراجویی</span></div><div><b>24/7</b><span>کنار جامعه</span></div><div><b>100%</b><span>حال‌وهوای ماینکرفت</span></div></div>
-      </div>
-      <div class="hero-art"><div class="sun"></div><div class="floating-tag">BUILD • EXPLORE • TRADE</div><div class="voxel-scene"><div class="block grass"></div><div class="block stone"></div><div class="block dirt"></div><div class="tree"><i></i><b></b></div><div class="mini-cube"></div></div><div class="art-caption"><span class="dot"></span> جهان بعدی منتظر توست</div></div>
-    </section>
-    <section class="ticker"><span>CRAFT YOUR WORLD</span><b>✳</b><span>EXPLORE THE UNKNOWN</span><b>✳</b><span>TRADE WITH PLAYERS</span><b>✳</b><span>CRAFT YOUR WORLD</span></section>
-    <section id="news" class="section wrap"><div class="section-head"><div><div class="eyebrow">از دنیای بلوکی</div><h2>آخرین <em>اخبار</em></h2></div><div class="section-note">خبرها همراه با منبع معتبر منتشر می‌شوند.</div></div>
-      <div class="toolbar"><input id="newsSearch" placeholder="جستجو در خبرها..." aria-label="جستجوی خبر"><div id="newsCats" class="chips"><button class="chip selected" data-cat="all">همه</button></div></div>
-      <div id="newsGrid" class="card-grid"><div class="empty-state">در حال دریافت خبرها...</div></div>
-    </section>
-    <section id="market" class="section market-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">معامله بین بازیکنان</div><h2>بازارچه <em>بازیکنان</em></h2></div><button id="newProduct" class="btn primary">+ ثبت آگهی</button></div>
-      <div class="toolbar"><input id="productSearch" placeholder="جستجوی محصول..." aria-label="جستجوی محصول"><select id="productCat"><option value="all">همه دسته‌ها</option></select></div>
-      <div id="productGrid" class="card-grid"><div class="empty-state">در حال دریافت آگهی‌ها...</div></div>
-    </div></section>
-    <section id="server" class="section wrap"><div class="server-panel"><div><div class="eyebrow">به ما ملحق شو</div><h2>ماجراجویی <em>چندنفره</em></h2><p>اطلاعات سرور پس از پیکربندی توسط مدیر نمایش داده می‌شود. فعلاً نشانی سرور به‌صورت جای‌نگهدار است.</p><div class="server-meta"><span>JAVA <b>قابل تنظیم</b></span><span>BEDROCK <b>قابل تنظیم</b></span><span>VERSION <b>به‌زودی</b></span></div><div class="ip-row"><code id="serverIp">play.example.net</code><button id="copyIp" class="btn primary">کپی آدرس</button></div></div><div class="server-cube">▦<small>SERVER<br>ONLINE SOON</small></div></div></section>
-    <section id="about" class="section wrap"><div class="section-head"><div><div class="eyebrow">پشت این جهان</div><h2>تیم <em>سازندگان سایت</em></h2></div><p class="section-note">چهار سازنده، یک دنیای مشترک.</p></div><div class="team-grid">
-      <article class="team-card"><div class="avatar">ع</div><h3>عرفان</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">ک</div><h3>کامیار</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">ا</div><h3>امیر عباس</h3><span>سازنده</span></article><article class="team-card"><div class="avatar">آ</div><h3>آرتین</h3><span>سازنده</span></article>
-    </div></section>
-  </main>
-  <footer><div class="brand"><span class="brand-cube">▦</span><span>CRAFTORIA<small>ساخته‌شده برای جامعه ماینکرفت</small></span></div><span>© <span id="year"></span> Craftoria</span></footer>
-  <div id="supportModal" class="modal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">ما اینجاییم تا کمک کنیم</div><h2>Minecraft Support Team</h2><p>برای ارتباط با پشتیبانی سایت می‌توانید از آیدی‌های زیر در پیام‌رسان بله استفاده کنید.</p><div class="support-list">
-    <div><b dir="ltr">@ZrxZoroo</b><button data-copy="@ZrxZoroo">کپی</button></div><div><b dir="ltr">@amirabas_1395</b><button data-copy="@amirabas_1395">کپی</button></div><div><b dir="ltr">@artin1122s</b><button data-copy="@artin1122s">کپی</button></div><div><b dir="ltr">@pythondeveloperss</b><button data-copy="@pythondeveloperss">کپی</button></div>
-  </div></div></div>
-  <div id="authModal" class="modal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">حساب کاربری</div><h2>ورود / ثبت‌نام</h2><form id="authForm"><label>ایمیل<input type="email" id="authEmail" required></label><label>رمز عبور<input type="password" id="authPassword" minlength="8" required></label><button class="btn primary" type="submit">ارسال لینک ورود / ثبت‌نام</button></form><p class="muted">برای انتشار آگهی باید وارد حساب خود شوید.</p></div></div>
-  <div id="productModal" class="modal"><div class="modal-box wide"><button class="close" data-close>×</button><div class="eyebrow">بازارچه بازیکنان</div><h2>ثبت آگهی جدید</h2><form id="productForm"><label>عنوان<input id="pTitle" maxlength="90" required></label><label>توضیحات<textarea id="pDesc" maxlength="1200" required></textarea></label><div class="form-row"><label>قیمت (تومان)<input id="pPrice" type="number" min="0" required></label><label>دسته‌بندی<select id="pCategory"></select></label></div><label>آدرس تصویر (اختیاری)<input id="pImage" type="url" placeholder="https://..."></label><button class="btn primary" type="submit">انتشار آگهی</button></form></div></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="config.js"></script><script src="app.js"></script>
-</body></html>
+<header><div class="container navwrap">
+<a class="brand" href="#home"><span class="logo">⛏</span><span>CRAFTORIA</span></a>
+<button class="hamb" id="hamb" aria-label="باز کردن منو">☰</button>
+<nav class="nav" id="nav">
+<a href="#home">خانه</a><a href="#news">اخبار ماینکرفت</a><a href="#server">سرور</a><a href="#features">امکانات</a><a href="#team">تیم ما</a><a href="#support">پشتیبانی</a><button class="admin-nav" id="openAdmin">👑 مدیریت اخبار</button>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+<div><span class="eyebrow">✦ جامعه فارسی ماینکرفت</span><h1>به دنیای <span class="gradient">Craftoria</span><br>خوش اومدی!</h1><p>مرجع اخبار، رویدادها و اطلاعات جامعه ماینکرفت؛ همه‌چیز در یک فضای مدرن با حال‌وهوای بلوکی.</p><div class="actions"><a class="btn primary" href="#news">مشاهده آخرین اخبار ←</a><a class="btn secondary" href="#server">اطلاعات سرور</a></div></div>
+<div class="hero-art"><div class="orb"></div><div class="cube">🧊</div></div>
+</div></section>
+<section id="news"><div class="container">
+<div class="section-head"><div><span class="eyebrow">تازه‌های دنیای بلوکی</span><h2>📰 آخرین اخبار</h2><p>خبرها همراه با منبع قابل بررسی منتشر می‌شوند.</p></div><span class="meta" id="newsCount">۰ خبر</span></div>
+<div class="toolbar"><input id="newsSearch" class="field" placeholder="جستجو در عنوان و متن خبر..."><select id="newsCategory" class="field"><option value="all">همه دسته‌ها</option></select></div>
+<div class="cards" id="newsGrid"><div class="empty">هنوز خبری منتشر نشده است.</div></div>
+</div></section>
+<section id="features"><div class="container"><div class="section-head"><div><span class="eyebrow">بیشتر کشف کن</span><h2>✨ امکانات Craftoria</h2><p>ابزارهای کاربردی بدون نیاز به ثبت‌نام یا دیتابیس.</p></div></div>
+<div class="features">
+<div class="feature"><div class="icon">🧭</div><h3>راهنمای جامعه</h3><p>دسترسی سریع به خبرها، اطلاعات سرور و راه‌های ارتباطی.</p></div>
+<div class="feature"><div class="icon">🔎</div><h3>جستجوی خبر</h3><p>خبر موردنظرت را با عنوان یا دسته‌بندی پیدا کن.</p></div>
+<div class="feature"><div class="icon">📋</div><h3>کپی سریع IP</h3><p>آدرس سرور را تنها با یک لمس کپی کن.</p></div>
+<div class="feature"><div class="icon">🔖</div><h3>ذخیره خبرها</h3><p>خبرهای موردعلاقه را در همین مرورگر نشانک‌گذاری کن.</p></div>
+<div class="feature"><div class="icon">🌙</div><h3>ظاهر چشم‌نواز</h3><p>رابط آبی تیره با چیدمان مناسب موبایل و دسکتاپ.</p></div>
+<div class="feature"><div class="icon">🛠️</div><h3>مدیریت آسان</h3><p>مدیر می‌تواند خبرها را بدون دیتابیس اضافه و ویرایش کند.</p></div>
+</div></div></section>
+<section id="server"><div class="container"><div class="section-head"><div><span class="eyebrow">به ما ملحق شو</span><h2>🖥 اطلاعات سرور</h2><p>آدرس سرور فعلاً نمونه است و بعداً قابل تغییر خواهد بود.</p></div></div>
+<div class="serverbox"><div><div class="meta">MINECRAFT SERVER</div><h3>Craftoria Community</h3><div class="server-ip" id="serverIp">play.example.net</div><p style="color:var(--muted);margin:5px 0 0">Java / Bedrock · نسخه و پورت به‌زودی اعلام می‌شود</p></div><button class="btn primary" id="copyIp">📋 کپی آدرس سرور</button></div>
+</div></section>
+<section id="team"><div class="container"><div class="section-head"><div><span class="eyebrow">سازندگان این دنیا</span><h2>👨‍💻 تیم سازندگان سایت</h2></div></div><div class="people">
+<div class="card person"><div class="avatar">🧑‍💻</div><h3>عرفان</h3></div><div class="card person"><div class="avatar">🎮</div><h3>کامیار</h3></div><div class="card person"><div class="avatar">⚡</div><h3>امیر عباس</h3></div><div class="card person"><div class="avatar">🧩</div><h3>آرتین</h3></div>
+</div></div></section>
+<section id="support"><div class="container"><div class="section-head"><div><span class="eyebrow">ما اینجاییم تا کمک کنیم</span><h2>🛠 پشتیبانی</h2><p>برای ارتباط با پشتیبانی سایت از آیدی‌های زیر در پیام‌رسان بله استفاده کنید.</p></div></div><div class="support-list">
+<div class="support-item"><code>@ZrxZoroo</code><button class="btn secondary small copySupport" data-id="@ZrxZoroo">کپی</button></div>
+<div class="support-item"><code>@amirabas_1395</code><button class="btn secondary small copySupport" data-id="@amirabas_1395">کپی</button></div>
+<div class="support-item"><code>@artin1122s</code><button class="btn secondary small copySupport" data-id="@artin1122s">کپی</button></div>
+<div class="support-item"><code>@pythondeveloperss</code><button class="btn secondary small copySupport" data-id="@pythondeveloperss">کپی</button></div>
+</div></div></section>
+</main>
+<footer><div class="container">© <span id="year"></span> Craftoria · ساخته‌شده برای جامعه ماینکرفت 💙</div></footer>
+
+<!-- News detail modal -->
+<div class="modal" id="detailModal"><div class="modal-box"><div class="modal-head"><h2 id="detailTitle">جزئیات خبر</h2><button class="close" data-close="detailModal">✕</button></div><div id="detailContent"></div></div></div>
+<!-- Admin login modal -->
+<div class="modal" id="loginModal"><div class="modal-box" style="max-width:430px"><div class="modal-head"><h2>👑 ورود مدیر</h2><button class="close" data-close="loginModal">✕</button></div><p style="color:var(--muted)">برای ورود به مدیریت اخبار، رمز عبور را وارد کنید.</p><form id="loginForm">
+<input class="field" id="adminPassword" type="password" placeholder="رمز را وارد کنید..." autocomplete="current-password" required style="width:100%">
+<button class="btn primary" style="width:100%;margin-top:12px">ورود به پنل</button>
+</form></div></div>
+<!-- Admin panel modal -->
+<div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>👑 مرکز فرماندهی اخبار</h2><button class="close" id="adminClose">✕</button></div>
+<div class="notice">ورود این پنل با رمز انجام می‌شود؛ اما رمزِ داخل فایل HTML به‌تنهایی امنیت واقعی ایجاد نمی‌کند. اگر سیاست‌های RLS دیتابیس فقط مدیران Supabase را مجاز کرده باشد، ثبت، ویرایش و حذف خبر تا زمان راه‌اندازی بک‌اند امن یا Supabase Edge Function ممکن است رد شود.</div>
+<div class="stat-grid"><div class="stat"><b id="statTotal">۰</b><small>کل خبرها</small></div><div class="stat"><b id="statPublished">۰</b><small>منتشرشده</small></div><div class="stat"><b id="statDraft">۰</b><small>پیش‌نویس</small></div></div>
+<div class="admin-layout"><aside class="admin-side"><button class="active" data-admin-tab="editor">✍️ ویرایشگر خبر</button><button data-admin-tab="manage">🗂 مدیریت خبرها</button><button data-admin-tab="tools">⚙️ ابزارها</button></aside>
+<div class="admin-main">
+<div id="tab-editor"><h3 id="editorHeading">افزودن خبر جدید</h3><form id="newsForm" class="form-grid">
+<input type="hidden" id="editId">
+<input class="field" id="nTitle" placeholder="عنوان خبر" required>
+<select class="field" id="nCategory"><option>اخبار ماینکرفت</option><option>آپدیت‌ها</option><option>ماینکرفت جاوا</option><option>ماینکرفت بدراک</option><option>رویدادها</option><option>جامعه و سرورها</option></select>
+<input class="field full" id="nImage" placeholder="آدرس تصویر (اختیاری، URL)">
+<textarea class="field full" id="nDescription" placeholder="توضیحات خبر..." required></textarea>
+<input class="field full" id="nSource" type="url" placeholder="لینک منبع معتبر خبر (ضروری)" required>
+<select class="field" id="nStatus"><option value="published">انتشار فوری</option><option value="draft">ذخیره پیش‌نویس</option></select>
+<input class="field" id="nDate" type="date">
+<div class="full actions"><button class="btn primary" type="submit">💾 ذخیره خبر</button><button class="btn secondary" type="button" id="resetNews">پاک‌کردن فرم</button></div>
+</form></div>
+<div id="tab-manage" hidden><h3>مدیریت محتوای خبرها</h3><input id="adminSearch" class="field" placeholder="جستجوی خبر..." style="width:100%;margin-bottom:12px"><div class="admin-list" id="adminList"></div></div>
+<div id="tab-tools" hidden><h3>ابزارهای مدیریت</h3><div class="actions"><button class="btn secondary" id="exportNews">⬇️ خروجی پشتیبان JSON</button><label class="btn secondary" for="importFile">⬆️ بازیابی پشتیبان</label><input id="importFile" type="file" accept="application/json" hidden><button class="btn danger" id="clearNews">🗑 حذف همه خبرها</button></div><p style="color:var(--muted)">پشتیبان‌گیری منظم انجام بده؛ پاک شدن داده‌های مرورگر ممکن است خبرهای ذخیره‌شده را از بین ببرد.</p></div>
+</div></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+// اتصال Supabase از config.js
+const ADMIN_PASSWORD = "7h37hdu";
+const $ = s => document.querySelector(s);
+const toast = message => {const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),3000)};
+const esc = value => String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const faDate = value => {if(!value)return "";const d=new Date(value);return isNaN(d)?String(value):d.toLocaleDateString("fa-IR")};
+
+let db = null;
+let news = [];
+let adminSession = false;
+let editing = false;
+
+function initSupabase(){
+  const cfg = window.CRAFTORIA_CONFIG;
+  if(!window.supabase || !cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey ||
+     cfg.supabaseUrl.includes("API URL") || cfg.supabaseAnonKey.includes("Publishable key")){
+    toast("اتصال دیتابیس تنظیم نشده؛ فایل config.js را بررسی کن.");
+    $("#newsGrid").innerHTML='<div class="empty">اتصال به دیتابیس تنظیم نشده است. فایل config.js را بررسی کن.</div>';
+    return false;
+  }
+  db = window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  if(cfg.serverIp && cfg.serverIp !== "play.example.net") $("#serverIp").textContent=cfg.serverIp;
+  return true;
+}
+function mapRow(row){
+ return {id:row.id,title:row.title||"",description:row.description||"",category:row.category||"اخبار ماینکرفت",image:row.image_url||"",source:row.source_url||"",status:row.is_published?"published":"draft",date:row.published_at||row.created_at||"",createdAt:new Date(row.created_at||Date.now()).getTime()};
+}
+async function loadNews(){
+ if(!db)return;
+ $("#newsGrid").innerHTML='<div class="empty">در حال دریافت اخبار از دیتابیس...</div>';
+ const {data,error}=await db.from("news").select("*").eq("is_published",true).order("created_at",{ascending:false});
+ if(error){
+   console.error("Supabase news error:",error);
+   $("#newsGrid").innerHTML='<div class="empty">خطا در دریافت اخبار از دیتابیس: '+esc(error.message)+'</div>';
+   toast("دریافت اخبار از دیتابیس ناموفق بود.");
+   return;
+ }
+ news=(data||[]).map(mapRow);
+ renderNews();
+}
+function renderNews(){
+ const q=($("#newsSearch")?.value||"").trim().toLowerCase(),cat=$("#newsCategory")?.value||"all";
+ const visible=news.filter(n=>n.status==="published"&&(cat==="all"||n.category===cat)&&(`${n.title} ${n.description}`).toLowerCase().includes(q));
+ $("#newsCount").textContent=new Intl.NumberFormat("fa-IR").format(visible.length)+" خبر";
+ const cats=[...new Set(news.filter(n=>n.status==="published").map(n=>n.category))];
+ const select=$("#newsCategory"),old=select.value;
+ select.innerHTML='<option value="all">همه دسته‌ها</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+ select.value=cats.includes(old)?old:"all";
+ if(!visible.length){$("#newsGrid").innerHTML='<div class="empty">خبری برای نمایش پیدا نشد.</div>';return}
+ $("#newsGrid").innerHTML=visible.map(n=>`<article class="card"><div class="news-image">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.parentElement.textContent='📰'>`:"📰"}</div><div class="card-body"><div class="meta"><span>${esc(n.category)}</span><span>${faDate(n.date)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.description.slice(0,145))}${n.description.length>145?"…":""}</p><div class="card-actions"><button class="btn primary small" data-view="${esc(n.id)}">ادامه خبر</button></div></div></article>`).join("");
+ $("#newsGrid").querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showDetail(b.dataset.view));
+}
+function showDetail(id){
+ const n=news.find(x=>String(x.id)===String(id));if(!n)return;
+ $("#detailTitle").textContent=n.title;
+ $("#detailContent").innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px">`:""}<div class="meta" style="margin:12px 0"><span>${esc(n.category)}</span><span>${faDate(n.date)}</span></div><p style="white-space:pre-wrap">${esc(n.description)}</p><a class="btn primary" href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">مشاهده منبع اصلی ↗</a>`;
+ $("#detailModal").classList.add("open");
+}
+function renderAdmin(){
+ $("#statTotal").textContent=news.length;
+ $("#statPublished").textContent=news.filter(n=>n.status==="published").length;
+ $("#statDraft").textContent=news.filter(n=>n.status==="draft").length;
+ const q=($("#adminSearch")?.value||"").toLowerCase();
+ const list=news.filter(n=>`${n.title} ${n.category}`.toLowerCase().includes(q));
+ $("#adminList").innerHTML=list.length?list.map(n=>`<div class="admin-row"><div><strong>${esc(n.title)}</strong><small>${esc(n.category)} · ${n.status==="published"?"منتشر":"پیش‌نویس"} · ${faDate(n.date)}</small></div><div class="card-actions"><button class="btn secondary small" data-edit="${esc(n.id)}">ویرایش</button><button class="btn danger small" data-delete="${esc(n.id)}">حذف</button><button class="btn secondary small" data-toggle="${esc(n.id)}">${n.status==="published"?"لغو انتشار":"انتشار"}</button></div></div>`).join(""):'<div class="empty">خبری ثبت نشده است.</div>';
+ $("#adminList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editNews(b.dataset.edit));
+ $("#adminList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteNews(b.dataset.delete));
+ $("#adminList").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>togglePublish(b.dataset.toggle));
+}
+async function refreshAdminNews(){
+ const {data,error}=await db.from("news").select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);toast("دریافت فهرست مدیریت ناموفق بود: "+error.message);return}
+ news=(data||[]).map(mapRow);renderAdmin();renderNews();
+}
+function switchTab(tab){document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));["editor","manage","tools"].forEach(t=>$("#tab-"+t).hidden=t!==tab);if(tab==="manage")refreshAdminNews()}
+
+
+$("#hamb").onclick=()=>$("#nav").classList.toggle("open");
+$("#nav").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+$("#year").textContent=new Date().getFullYear();
+$("#newsSearch").oninput=renderNews;$("#newsCategory").onchange=renderNews;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove("open"));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+async function copy(value){try{await navigator.clipboard.writeText(value);toast("کپی شد!")}catch{toast("کپی خودکار ممکن نیست؛ متن: "+value)}}
+$("#copyIp").onclick=()=>copy($("#serverIp").textContent);
+document.querySelectorAll(".copySupport").forEach(b=>b.onclick=()=>copy(b.dataset.id));
+
+$("#openAdmin").onclick=()=>{$("#loginModal").classList.add("open");$("#adminPassword").value="";};
+$("#loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ const password=$("#adminPassword").value;
+ if(password!==ADMIN_PASSWORD){toast("رمز پنل اشتباه است.");return}
+ if(!db){toast("اتصال دیتابیس برقرار نیست.");return}
+ adminSession=true;
+ $("#loginModal").classList.remove("open");
+ $("#adminModal").classList.add("open");
+ await refreshAdminNews();
+ toast("ورود به پنل انجام شد.");
+};
+$("#adminClose").onclick=()=>{$("#adminModal").classList.remove("open");adminSession=false};
+document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.adminTab));
+$("#adminSearch").oninput=renderAdmin;
+
+function resetForm(){editing=false;$("#newsForm").reset();$("#editId").value="";$("#editorHeading").textContent="افزودن خبر جدید";$("#nDate").value=new Date().toISOString().slice(0,10)}
+$("#resetNews").onclick=resetForm;
+function editNews(id){
+ const n=news.find(x=>String(x.id)===String(id));if(!n)return;
+ editing=true;$("#editId").value=n.id;$("#nTitle").value=n.title;$("#nCategory").value=n.category;
+ $("#nImage").value=n.image||"";$("#nDescription").value=n.description;$("#nSource").value=n.source;
+ $("#nStatus").value=n.status;$("#nDate").value=n.date?String(n.date).slice(0,10):"";
+ $("#editorHeading").textContent="ویرایش خبر";switchTab("editor");
+}
+$("#newsForm").onsubmit=async e=>{
+ e.preventDefault();
+ if(!adminSession){toast("ابتدا وارد حساب مدیر شو.");return}
+ const role=await ();if(!role.ok){toast(role.message);return}
+ const title=$("#nTitle").value.trim(),category=$("#nCategory").value, image_url=$("#nImage").value.trim(),
+ description=$("#nDescription").value.trim(),source_url=$("#nSource").value.trim(),
+ is_published=$("#nStatus").value==="published", date=$("#nDate").value||new Date().toISOString().slice(0,10);
+ if(!/^https?:\/\//i.test(source_url)){toast("لینک منبع باید با http یا https شروع شود.");return}
+ if(image_url&&!/^https?:\/\//i.test(image_url)){toast("آدرس تصویر باید لینک http یا https باشد.");return}
+ const payload={title,category,image_url:image_url||null,description,source_url,is_published,published_at:is_published?new Date(date+"T12:00:00").toISOString():null};
+ let result;
+ const id=$("#editId").value;
+ if(id) result=await db.from("news").update(payload).eq("id",id);
+ else result=await db.from("news").insert(payload);
+ if(result.error){console.error(result.error);toast("ذخیره در دیتابیس ناموفق: "+result.error.message);return}
+ await refreshAdminNews();resetForm();switchTab("manage");toast(id?"خبر در دیتابیس ویرایش شد.":"خبر در دیتابیس ثبت شد.");
+};
+async function deleteNews(id){
+ if(!confirm("این خبر از دیتابیس حذف شود؟"))return;
+ const {error}=await db.from("news").delete().eq("id",id);
+ if(error){toast("حذف ناموفق: "+error.message);return}
+ await refreshAdminNews();toast("خبر از دیتابیس حذف شد.");
+}
+async function togglePublish(id){
+ const n=news.find(x=>String(x.id)===String(id));if(!n)return;
+ const next=! (n.status==="published");
+ const {error}=await db.from("news").update({is_published:next,published_at:next?new Date().toISOString():null}).eq("id",id);
+ if(error){toast("تغییر وضعیت ناموفق: "+error.message);return}
+ await refreshAdminNews();toast("وضعیت انتشار تغییر کرد.");
+}
+$("#exportNews").onclick=async()=>{
+ const {data,error}=await db.from("news").select("*").order("created_at",{ascending:false});
+ if(error){toast("تهیه پشتیبان ناموفق: "+error.message);return}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="craftoria-news-backup.json";a.click();URL.revokeObjectURL(a.href);
+};
+$("#importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  if(!Array.isArray(parsed)||parsed.some(n=>!n.title||!n.description||!n.source_url))throw new Error();
+  if(!confirm("خبرهای فایل به دیتابیس اضافه شوند؟"))return;
+  const {data:{user}}=await db.auth.getUser();
+  const rows=parsed.map(n=>({title:n.title,description:n.description,category:n.category||"اخبار ماینکرفت",image_url:n.image_url||null,source_url:n.source_url,is_published:!!n.is_published,published_at:n.published_at||null,author_id:user.id}));
+  const {error}=await db.from("news").insert(rows);if(error)throw error;
+  await refreshAdminNews();toast("خبرها به دیتابیس اضافه شدند.");
+ }catch(err){toast("بازیابی ناموفق: "+(err.message||"فایل نامعتبر است."))}
+ e.target.value="";
+};
+$("#clearNews").onclick=async()=>{
+ if(!confirm("همه خبرها از دیتابیس حذف شوند؟ این کار قابل بازگشت نیست."))return;
+ const {error}=await db.from("news").delete().neq("id","00000000-0000-0000-0000-000000000000");
+ if(error){toast("حذف همه خبرها ناموفق: "+error.message);return}
+ await refreshAdminNews();toast("همه خبرها از دیتابیس حذف شدند.");
+};
+
+resetForm();
+if(initSupabase())loadNews();
+</script>
+</body>
+</html>
